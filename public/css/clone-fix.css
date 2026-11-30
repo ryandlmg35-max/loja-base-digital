@@ -8,6 +8,10 @@ img {
   display: inline;
 }
 
+.tor-warning {
+  display: none !important;
+}
+
 /* The original pages offset the fixed navbar with an inline !important padding. */
 .site-container {
   padding-top: 85px !important;
