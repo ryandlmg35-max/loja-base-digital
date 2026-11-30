@@ -84,17 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dead Presidents Brasil — Loja Oficial | Garantia Escrow" },
+      { title: "Simply Steroids: 🧪 ⚗️ 💊 Brazilian Pharma" },
       {
         name: "description",
         content:
-          "Fornecedor oficial verificado com Garantia Escrow Multisig. Mais de 13.000 pedidos concluídos com envio rápido, discreto e rastreável.",
+          "Grande seleção. Envio rápido do Brasil para todo o mundo. Anabolizantes, peptídeos, SARMs, HGH, HCG e muito mais.",
       },
-      { property: "og:title", content: "Dead Presidents Brasil — Loja Oficial | Garantia Escrow" },
+      { property: "og:title", content: "Simply Steroids: 🧪 ⚗️ 💊 Brazilian Pharma" },
       {
         property: "og:description",
         content:
-          "Fornecedor oficial verificado com Garantia Escrow Multisig. Envio rápido e seguro.",
+          "Anabolizantes e medicamentos de alta qualidade. Envio rápido do Brasil para todo o mundo.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,9 +105,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "/assets/css.min.css" },
-      { rel: "stylesheet", href: "/css/clone-fix.css?v=3" },
-      { rel: "icon", href: "/user_content/usr_5f5e194/c343377.jpg?v=2", type: "image/jpeg" },
+      { rel: "stylesheet", href: "/css/bootstrap.min.css" },
+      { rel: "stylesheet", href: "/css/style.css" },
+      { rel: "stylesheet", href: "/css/font-awesome.min.css" },
+      { rel: "stylesheet", href: "/css/clone-fix.css" },
+      { rel: "icon", href: "/images/favicon_1.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
