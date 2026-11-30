@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ClonePage } from "@/clone/ClonePage";
+import { ClonePage } from "@/components/site/ClonePage";
 import { lookupPage } from "@/clone/pages";
 
 /** Params do splat: o router expoe `_splat` (e `*` em runtime). */
