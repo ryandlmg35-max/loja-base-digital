@@ -1069,9 +1069,9 @@ function CheckoutPage() {
                   color: "#475569",
                 }}
               >
-                <div>🔒 <strong>Ambiente 100% Seguro</strong> — dados protegidos</div>
+                <div>🛡️ <strong>Garantia Total de Entrega</strong> — reenvio grátis ou 100% de reembolso via PIX se não chegar</div>
+                <div>📦 <strong>Rastreio em até 24h úteis</strong> — embalagem neutra e discreta para todo o Brasil</div>
                 <div>⚡ <strong>Pagamento Exclusivo PIX</strong> — liberação instantânea</div>
-                <div>📦 <strong>Envio Discreto</strong> — embalagem neutra com rastreio</div>
                 <div>
                   💬 <strong>Suporte Direto:</strong>{" "}
                   <a href="/support" style={{ color: "#0088CC", fontWeight: 700 }}>
