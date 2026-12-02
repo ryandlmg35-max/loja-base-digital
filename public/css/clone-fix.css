@@ -340,3 +340,91 @@ footer .logo-container img {
   border: none;
   cursor: pointer;
 }
+
+.dp-card-limit {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: 4px 0 6px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.dp-limits-box {
+  margin: 12px 0 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.dp-limits-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dp-limits-header h3 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+}
+
+.dp-limits-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.dp-limits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 991px) {
+  .dp-limits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .dp-limits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dp-limit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.dp-limit-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #170e21;
+  letter-spacing: 0.02em;
+}
+
+.dp-limit-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #16a34a;
+  white-space: nowrap;
+}
