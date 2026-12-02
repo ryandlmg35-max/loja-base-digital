@@ -53,6 +53,7 @@ function CheckoutPage() {
   const [orderId, setOrderId] = useState<string>("");
   const [copiedEmv, setCopiedEmv] = useState(false);
   const [copiedKey, setCopiedKey] = useState(false);
+  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(30 * 60);
 
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -834,29 +835,61 @@ function CheckoutPage() {
                       2. Confira o valor exato de <strong>{formatBRL(grandTotal)}</strong> e
                       confirme o pagamento.
                       <br />
-                      3. Envie o comprovante no Telegram oficial para liberação imediata do rastreio.
+                      3. Após concluir o PIX no seu banco, clique em{" "}
+                      <strong>Confirmar Pagamento</strong> abaixo para iniciar a verificação
+                      automática.
                     </div>
                   </div>
 
+                  {paymentConfirmed ? (
+                    <div
+                      style={{
+                        background: "#ECFDF5",
+                        border: "1px solid #A7F3D0",
+                        borderLeft: "4px solid #16A34A",
+                        borderRadius: 12,
+                        padding: "14px 16px",
+                        marginBottom: 14,
+                        color: "#065F46",
+                        fontSize: 13.5,
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, marginBottom: 4 }}>
+                        ✓ Pagamento informado com sucesso!
+                      </div>
+                      <div>
+                        Seu pedido{" "}
+                        {orderId ? <strong>#{orderId}</strong> : null} entrou em verificação
+                        automática do PIX. Assim que compensar, o status será atualizado em{" "}
+                        <strong>Meus Pedidos</strong>.
+                      </div>
+                    </div>
+                  ) : null}
+
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                    <a
-                      href="https://t.me/yuminnk"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setPaymentConfirmed(true)}
+                      disabled={paymentConfirmed}
                       style={{
                         flex: 1,
                         textAlign: "center",
                         padding: "13px 18px",
                         borderRadius: 12,
-                        background: "linear-gradient(135deg, #0088CC 0%, #229ED9 100%)",
+                        border: "none",
+                        background: paymentConfirmed
+                          ? "#15803D"
+                          : "linear-gradient(135deg, #16A34A 0%, #0D9488 100%)",
                         color: "#FFFFFF",
-                        textDecoration: "none",
                         fontWeight: 800,
                         fontSize: 14,
+                        cursor: paymentConfirmed ? "default" : "pointer",
+                        boxShadow: "0 8px 18px rgba(22, 163, 74, 0.28)",
                       }}
                     >
-                      Enviar Comprovante no Telegram (@yuminnk)
-                    </a>
+                      {paymentConfirmed ? "✓ Pagamento em Verificação" : "Confirmar Pagamento"}
+                    </button>
                     <a
                       href="/profile"
                       style={{

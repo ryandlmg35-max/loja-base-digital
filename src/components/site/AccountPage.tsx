@@ -163,6 +163,7 @@ export function AccountPage({ initialTab = "login" }: { initialTab?: "login" | "
   const [addrSavedMsg, setAddrSavedMsg] = useState<string | null>(null);
   const [cepLoading, setCepLoading] = useState(false);
   const [activeQrOrder, setActiveQrOrder] = useState<SavedOrder | null>(null);
+  const [confirmedOrders, setConfirmedOrders] = useState<Record<string, boolean>>({});
 
   const redirectTarget =
     typeof window !== "undefined"
@@ -957,23 +958,27 @@ export function AccountPage({ initialTab = "login" }: { initialTab?: "login" | "
                             >
                               Ver QR Code PIX
                             </button>
-                            <a
-                              href="https://t.me/yuminnk"
-                              target="_blank"
-                              rel="noopener noreferrer"
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setConfirmedOrders((prev) => ({ ...prev, [order.id]: true }))
+                              }
+                              disabled={Boolean(confirmedOrders[order.id])}
                               style={{
                                 padding: "8px 14px",
                                 borderRadius: 8,
-                                border: "1px solid #0088CC",
-                                background: "#FFFFFF",
-                                color: "#0088CC",
-                                textDecoration: "none",
+                                border: "1px solid #16A34A",
+                                background: confirmedOrders[order.id] ? "#ECFDF5" : "#16A34A",
+                                color: confirmedOrders[order.id] ? "#15803D" : "#FFFFFF",
                                 fontWeight: 700,
                                 fontSize: 13,
+                                cursor: confirmedOrders[order.id] ? "default" : "pointer",
                               }}
                             >
-                              Enviar Comprovante
-                            </a>
+                              {confirmedOrders[order.id]
+                                ? "✓ Em Verificação"
+                                : "Confirmar Pagamento"}
+                            </button>
                           </div>
                         </div>
                       </div>

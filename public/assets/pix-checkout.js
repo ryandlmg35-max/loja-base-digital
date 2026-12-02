@@ -750,7 +750,7 @@
       "  </div>" +
       '  <div style="font-size:12px;color:#64748b;background:#f8fafc;border-radius:8px;padding:10px 12px;text-align:left;">' +
       '    <div><strong>Chave Aleatória:</strong> <span style="font-family:monospace;word-break:break-all;">' + PIX_KEY + "</span></div>" +
-      '    <div style="margin-top:4px;">Após o pagamento, envie o comprovante no nosso <a href="/support" style="color:#0088cc;font-weight:700;">Suporte Oficial (@yuminnk)</a> para liberação imediata.</div>' +
+      '    <div style="margin-top:4px;">Após concluir o PIX no seu banco, clique em <strong>Confirmar Pagamento</strong> para verificação automática do pedido.</div>' +
       "  </div>" +
       "</div>";
 
