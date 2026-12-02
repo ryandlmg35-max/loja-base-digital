@@ -138,3 +138,14 @@ img {
   border-bottom: 1px solid #e5e7eb;
   font-weight: 800 !important;
 }
+
+/* Dead Presidents Brasil logo sizing in header & footer */
+header .logo-container img {
+  max-height: 48px;
+  width: auto;
+}
+
+footer .logo-container img {
+  max-height: 96px;
+  width: auto;
+}
