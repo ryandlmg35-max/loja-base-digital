@@ -97,6 +97,9 @@ export function StoreHeader({ active }: { active?: "cart" | "profile" | "support
           <a href="/#catalogo" style={linkStyle(false)}>
             Catálogo
           </a>
+          <a href="/#cartoes" style={linkStyle(false)}>
+            Cartões
+          </a>
           <a href="/#como-funciona" style={linkStyle(false)}>
             Como Funciona
           </a>
