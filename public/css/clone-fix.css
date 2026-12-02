@@ -1,10 +1,36 @@
 /*
- * Clean Storefront Refinement Layer
- * Harmonizes with /assets/css.min.css without breaking native Bootstrap 4 / TorMart components.
+ * Dead Presidents Brasil — Modern 3D Storefront Theme (v7)
+ * Clean hierarchy, subtle 3D elevation, zero visual clutter.
  */
+
+:root {
+  --dp-bg: #f1f5f9;
+  --dp-surface: #ffffff;
+  --dp-ink: #0f172a;
+  --dp-muted: #64748b;
+  --dp-border: rgba(15, 23, 42, 0.08);
+  --dp-brand: #170e21;
+  --dp-brand-2: #2a1742;
+  --dp-gold: #facc15;
+  --dp-green: #16a34a;
+  --dp-green-dark: #15803d;
+  --dp-shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dp-shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --dp-shadow-lg: 0 22px 44px -12px rgba(15, 23, 42, 0.18), 0 8px 18px -6px rgba(15, 23, 42, 0.08);
+  --dp-radius-md: 14px;
+  --dp-radius-lg: 20px;
+}
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dp-bg) !important;
+  color: var(--dp-ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img {
@@ -18,130 +44,22 @@ img {
   display: none !important;
 }
 
-/* Clean, modern product cards using the native structure */
-.products-list .product-card {
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  padding: 14px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+/* -------------------------------------------------------------------------- */
+/*  Header & Navigation — Sleek Sticky Glass Bar                              */
+/* -------------------------------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 8px 24px rgba(10, 6, 18, 0.22);
 }
 
-.products-list .product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
-}
-
-.products-list .product-card .product-image img {
-  border-radius: 8px;
-  width: 100%;
-  height: auto;
-}
-
-.products-list .product-card .product-name {
-  font-weight: 700;
-  font-size: 15px;
-  color: #111827;
-  margin-top: 10px;
-  display: block;
-}
-
-.products-list .product-card .price {
-  font-weight: 800;
-  font-size: 18px;
-  color: #16a34a;
-  margin: 6px 0 12px;
-}
-
-/* Clean "Sobre Nós / Como Funciona" 3-column info cards */
-.dp-about-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 20px 0 24px;
-}
-
-@media (max-width: 991px) {
-  .dp-about-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 575px) {
-  .dp-about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.dp-about-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 18px;
-}
-
-.dp-about-card h3 {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #0f172a !important;
-  margin: 0 0 8px 0 !important;
-}
-
-.dp-about-card p {
-  font-size: 13.5px !important;
-  color: #475569 !important;
-  line-height: 1.55 !important;
-  margin: 0 !important;
-}
-
-/* Clean 4-column video gallery grid */
-.dp-videos-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 20px 0 10px;
-}
-
-@media (max-width: 767px) {
-  .dp-videos-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.dp-videos-grid a.videoplay {
-  display: block;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-  margin: 0 !important;
-}
-
-.dp-videos-grid a.videoplay img {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.dp-videos-grid a.videoplay:hover img {
-  transform: scale(1.04);
-}
-
-/* Section spacing */
-.vendor-subheader {
-  margin-top: 36px !important;
-  margin-bottom: 18px !important;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e5e7eb;
-  font-weight: 800 !important;
-}
-
-/* Dead Presidents Brasil logo & header layout refinement */
 header .main-header {
   padding: 12px 0 !important;
+  background: linear-gradient(180deg, rgba(23, 14, 33, 0.97) 0%, rgba(18, 10, 27, 0.96) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 header .main-header .row {
@@ -154,7 +72,7 @@ header .main-header .row {
     flex: 0 0 auto !important;
     width: auto !important;
     max-width: none !important;
-    padding-right: 16px;
+    padding-right: 18px;
   }
 
   header .main-header .menu-container {
@@ -167,52 +85,228 @@ header .main-header .row {
     flex: 0 0 auto !important;
     width: auto !important;
     max-width: none !important;
-    padding-left: 16px;
+    padding-left: 18px;
   }
 }
 
 header .main-header .menu {
   flex: 0 1 auto !important;
   flex-wrap: wrap;
-  gap: 16px !important;
+  gap: 8px !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
 header .menu-container ul.menu li.menu-item a {
   font-size: 13.5px !important;
+  font-weight: 600 !important;
   white-space: nowrap;
+  padding: 7px 12px !important;
+  border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+header .menu-container ul.menu li.menu-item a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+}
+
+header .menu-container ul.menu li.menu-item.highlight-y a {
+  background: rgba(250, 204, 21, 0.14);
+  color: var(--dp-gold) !important;
+  border: 1px solid rgba(250, 204, 21, 0.28);
 }
 
 header .logo-container img {
-  max-height: 48px;
+  max-height: 46px;
   width: auto;
   display: block;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+header .logo-container a:hover img {
+  transform: scale(1.05);
+}
+
+header .cart-container .cart-inner {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 7px 12px;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+header .cart-container .cart-inner:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
 }
 
 header .cart-container .cart-inner img {
-  width: 26px;
-  height: 26px;
-  max-width: 26px !important;
+  width: 22px;
+  height: 22px;
+  max-width: 22px !important;
   margin-left: 0 !important;
   display: block;
 }
 
-footer .logo-container img {
-  max-height: 96px;
-  width: auto;
+/* -------------------------------------------------------------------------- */
+/*  Main Wrapper & Vendor Hero — Clean Elevated Card Separation               */
+/* -------------------------------------------------------------------------- */
+#content .white-box {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-bottom: 40px;
 }
 
-/* Catalog category tabs (Dinheiros / Cartões) */
+.vendor-header {
+  position: relative;
+  min-height: 210px;
+  background-size: cover !important;
+  background-position: center !important;
+  overflow: hidden;
+}
+
+.vendor-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 10, 26, 0.35) 0%, rgba(15, 10, 26, 0.72) 100%);
+  pointer-events: none;
+}
+
+.vendor-container {
+  position: relative;
+  z-index: 2;
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius-lg);
+  padding: 28px !important;
+  margin-top: -54px !important;
+  margin-bottom: 32px !important;
+  box-shadow: var(--dp-shadow-lg);
+}
+
+.vendor-avatar img {
+  border-radius: 18px !important;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+  border: 3px solid #ffffff;
+}
+
+.vendor-avatar .btn-success {
+  margin-top: 14px;
+  border-radius: 12px !important;
+  padding: 11px 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vendor-avatar .btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.36);
+}
+
+.vendor-title {
+  font-weight: 800 !important;
+  color: var(--dp-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+.vendor-tagline {
+  color: var(--dp-muted) !important;
+  font-size: 14.5px !important;
+  font-weight: 500;
+  margin-bottom: 16px !important;
+}
+
+.vendor-details .details-row {
+  padding: 9px 0 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  font-size: 14px;
+}
+
+.vendor-details .details-row:last-of-type {
+  border-bottom: none !important;
+}
+
+.b-protect {
+  margin-top: 18px !important;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%) !important;
+  border: 1px solid #bbf7d0 !important;
+  border-left: 4px solid var(--dp-green) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--dp-shadow-sm);
+}
+
+.b-protect h2 {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #14532d !important;
+  margin-bottom: 6px !important;
+}
+
+.b-protect p {
+  font-size: 13.5px !important;
+  color: #166534 !important;
+  margin-bottom: 4px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Clean Separated Content Sections (#catalogo, #como-funciona, #avaliacoes) */
+/* -------------------------------------------------------------------------- */
+#catalogo,
+#como-funciona,
+#avaliacoes {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius-lg);
+  padding: 28px 26px 30px !important;
+  margin-top: 26px !important;
+  margin-bottom: 26px !important;
+  box-shadow: var(--dp-shadow-md);
+}
+
+@media (max-width: 575px) {
+  .vendor-container,
+  #catalogo,
+  #como-funciona,
+  #avaliacoes {
+    padding: 20px 16px 22px !important;
+    border-radius: 16px;
+  }
+}
+
+.vendor-subheader {
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: var(--dp-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  3D Segmented Category Tabs (Dinheiros / Cartões)                          */
+/* -------------------------------------------------------------------------- */
 .dp-catalog-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 22px 0;
-  padding: 6px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  margin: 0 0 26px 0;
+  padding: 7px;
+  background: #e2e8f0;
+  background: linear-gradient(180deg, #e2e8f0 0%, #eef2f6 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
 }
 
 .dp-catalog-tab {
@@ -220,37 +314,42 @@ footer .logo-container img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 18px;
+  gap: 10px;
+  padding: 13px 20px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
   color: #334155;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dp-catalog-tab:hover {
-  background: rgba(255, 255, 255, 0.75);
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--dp-ink);
+  transform: translateY(-1px);
 }
 
 .dp-catalog-tab.is-active {
-  background: #170e21;
+  background: linear-gradient(135deg, #241538 0%, #170e21 60%, #0f172a 100%);
   color: #ffffff;
-  border-color: #170e21;
-  box-shadow: 0 6px 16px rgba(23, 14, 33, 0.22);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 22px -6px rgba(23, 14, 33, 0.45),
+    0 3px 6px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
 .dp-catalog-tab .dp-tab-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 22px;
-  padding: 0 7px;
+  min-width: 26px;
+  height: 23px;
+  padding: 0 8px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.1);
   color: inherit;
@@ -259,19 +358,127 @@ footer .logo-container img {
 }
 
 .dp-catalog-tab.is-active .dp-tab-count {
-  background: #facc15;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
   color: #170e21;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
 }
 
 .dp-tab-panel[hidden] {
   display: none !important;
 }
 
-/* Styled virtual card artwork inside Cartões tab */
+/* -------------------------------------------------------------------------- */
+/*  3D Product Cards — Clean Depth, Tactile Hover & Crisp Buttons             */
+/* -------------------------------------------------------------------------- */
+.products-list {
+  row-gap: 4px;
+}
+
+.products-list .product-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  padding: 14px;
+  margin-bottom: 22px;
+  box-shadow:
+    0 6px 18px -6px rgba(15, 23, 42, 0.1),
+    0 2px 5px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 22px);
+}
+
+.products-list .product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(23, 14, 33, 0.18);
+  box-shadow:
+    0 22px 38px -12px rgba(15, 23, 42, 0.2),
+    0 8px 16px -6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.products-list .product-card .product-image {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.products-list .product-card .product-image img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.products-list .product-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.products-list .product-card .product-name {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--dp-ink);
+  margin-top: 12px;
+  display: block;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.products-list .product-card .price {
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--dp-green);
+  margin: 6px 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.products-list .product-card p.text-center {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.products-list .product-card .prod-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px !important;
+  border-radius: 11px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #241538 0%, #170e21 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    0 6px 14px -4px rgba(23, 14, 33, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  text-decoration: none;
+}
+
+.products-list .product-card .prod-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow:
+    0 10px 20px -5px rgba(23, 14, 33, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.products-list .product-card .prod-btn:active {
+  transform: translateY(1px);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  3D Metallic Virtual Card Artwork (Cartões Tab)                            */
+/* -------------------------------------------------------------------------- */
 .dp-card-visual {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  border-radius: 13px;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -279,22 +486,53 @@ footer .logo-container img {
   color: #ffffff;
   overflow: hidden;
   text-align: left;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 12px 24px -8px rgba(15, 23, 42, 0.42),
+    0 4px 8px -2px rgba(15, 23, 42, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
+.product-card:hover .dp-card-visual {
+  transform: perspective(600px) rotateX(4deg) rotateY(-4deg) translateY(-2px);
+  box-shadow:
+    0 18px 30px -10px rgba(15, 23, 42, 0.5),
+    0 6px 12px -4px rgba(15, 23, 42, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42);
+}
+
+/* Ambient orb highlight */
 .dp-card-visual::before {
   content: "";
   position: absolute;
-  top: -30%;
-  right: -20%;
-  width: 130px;
-  height: 130px;
+  top: -35%;
+  right: -18%;
+  width: 145px;
+  height: 145px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+/* Diagonal 3D specular gloss sheen */
+.dp-card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
   pointer-events: none;
 }
 
 .dp-card-visual-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -302,37 +540,55 @@ footer .logo-container img {
 }
 
 .dp-card-chip {
-  width: 30px;
-  height: 22px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
-  box-shadow: inset 0 0 0 1px rgba(120, 53, 15, 0.35);
+  width: 34px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 53, 15, 0.4),
+    0 2px 5px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.dp-card-chip::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(120, 53, 15, 0.35);
+  border-radius: 3px;
 }
 
 .dp-card-badge {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
 .dp-card-tier {
-  font-size: 14px;
+  position: relative;
+  z-index: 1;
+  font-size: 14.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   line-height: 1.2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .dp-card-digits {
+  position: relative;
+  z-index: 1;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   letter-spacing: 0.14em;
   opacity: 0.85;
+  margin-top: 2px;
 }
 
 .dp-card-buy-btn {
@@ -344,22 +600,26 @@ footer .logo-container img {
 .dp-card-limit {
   font-size: 11.5px;
   font-weight: 600;
-  color: #475569;
+  color: #334155;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 4px 8px;
-  margin: 4px 0 6px;
+  border-radius: 8px;
+  padding: 5px 8px;
+  margin: 6px 0 4px;
   line-height: 1.3;
   text-align: center;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Organized "Valores Indicados para Uso nas Infos" Reference Panel          */
+/* -------------------------------------------------------------------------- */
 .dp-limits-box {
-  margin: 12px 0 28px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 20px;
+  margin: 14px 0 6px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--dp-shadow-sm);
 }
 
 .dp-limits-header {
@@ -368,22 +628,27 @@ footer .logo-container img {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .dp-limits-header h3 {
   margin: 0 !important;
-  font-size: 16px !important;
+  font-size: 16.5px !important;
   font-weight: 800 !important;
-  color: #0f172a !important;
+  color: var(--dp-ink) !important;
+  letter-spacing: -0.01em;
 }
 
 .dp-limits-sub {
   font-size: 12.5px;
-  color: #64748b;
+  color: var(--dp-muted);
   font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
 .dp-limits-grid {
@@ -410,21 +675,136 @@ footer .logo-container img {
   justify-content: space-between;
   gap: 10px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 12px;
+  padding: 11px 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dp-limit-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 163, 74, 0.28);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
 }
 
 .dp-limit-name {
   font-size: 12.5px;
   font-weight: 800;
-  color: #170e21;
+  color: var(--dp-brand);
   letter-spacing: 0.02em;
 }
 
 .dp-limit-val {
   font-size: 12.5px;
   font-weight: 700;
-  color: #16a34a;
+  color: var(--dp-green);
   white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Clean "Como Funciona" 3-Column Elevated Cards                             */
+/* -------------------------------------------------------------------------- */
+.dp-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 8px;
+}
+
+@media (max-width: 991px) {
+  .dp-about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .dp-about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dp-about-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid var(--dp-brand);
+  border-radius: 14px;
+  padding: 18px 18px 20px;
+  box-shadow: var(--dp-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dp-about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--dp-shadow-md);
+}
+
+.dp-about-card h3 {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: var(--dp-ink) !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.dp-about-card p {
+  font-size: 13.5px !important;
+  color: #475569 !important;
+  line-height: 1.58 !important;
+  margin: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Clean Reviews & Video Grid                                                */
+/* -------------------------------------------------------------------------- */
+.reviews-list .review-item {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  border-radius: 14px;
+  padding: 16px 18px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.dp-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+@media (max-width: 767px) {
+  .dp-videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dp-videos-grid a.videoplay {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  margin: 0 !important;
+  box-shadow: var(--dp-shadow-sm);
+}
+
+.dp-videos-grid a.videoplay img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.22s ease;
+}
+
+.dp-videos-grid a.videoplay:hover img {
+  transform: scale(1.04);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Footer                                                                    */
+/* -------------------------------------------------------------------------- */
+footer .logo-container img {
+  max-height: 92px;
+  width: auto;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
