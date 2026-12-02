@@ -153,3 +153,11 @@
     color: var(--color-foreground);
   }
 }
+
+#lovable-badge,
+#lovable-badge-close,
+[id^="lovable-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
