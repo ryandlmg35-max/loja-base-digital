@@ -139,10 +139,63 @@ img {
   font-weight: 800 !important;
 }
 
-/* Dead Presidents Brasil logo sizing in header & footer */
+/* Dead Presidents Brasil logo & header layout refinement */
+header .main-header {
+  padding: 12px 0 !important;
+}
+
+header .main-header .row {
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 992px) {
+  header .main-header .logo-container {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    padding-right: 16px;
+  }
+
+  header .main-header .menu-container {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  header .main-header .cart-container {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    padding-left: 16px;
+  }
+}
+
+header .main-header .menu {
+  flex: 0 1 auto !important;
+  flex-wrap: wrap;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header .menu-container ul.menu li.menu-item a {
+  font-size: 13.5px !important;
+  white-space: nowrap;
+}
+
 header .logo-container img {
   max-height: 48px;
   width: auto;
+  display: block;
+}
+
+header .cart-container .cart-inner img {
+  width: 26px;
+  height: 26px;
+  max-width: 26px !important;
+  margin-left: 0 !important;
+  display: block;
 }
 
 footer .logo-container img {
