@@ -722,6 +722,29 @@ header .cart-container .cart-inner img {
   white-space: nowrap;
 }
 
+.dp-limits-notice {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #d97706;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.dp-limits-notice p {
+  margin: 0 !important;
+}
+
+.dp-limits-notice .dp-limits-closing {
+  margin-top: 6px !important;
+  font-weight: 700;
+  color: #0f172a;
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Clean "Como Funciona" 3-Column Elevated Cards                             */
 /* -------------------------------------------------------------------------- */
