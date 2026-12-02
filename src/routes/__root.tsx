@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: "/css/clone-fix.css" },
-      { rel: "icon", href: "/images/favicon_1.png", type: "image/png" },
+      { rel: "icon", href: "/assets/images/logo_tm.png?v=2", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
