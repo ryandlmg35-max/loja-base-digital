@@ -879,7 +879,7 @@
           qty: qty,
         });
 
-        openPixModal(total, name);
+        window.location.href = "/cart";
       },
       true
     );

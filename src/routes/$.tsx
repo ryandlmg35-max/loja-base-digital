@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { AccountPage } from "@/components/site/AccountPage";
 import { ClonePage } from "@/components/site/ClonePage";
 import { lookupPage } from "@/clone/pages";
 
@@ -8,27 +9,38 @@ function splatOf(params: object): string {
   return p["_splat"] ?? p["*"] ?? "";
 }
 
-/**
- * Rota catch-all (splat) que serve as paginas clonadas do .onion.
- * Qualquer caminho nao mapeado pelas rotas do app cai aqui e, se existir
- * no espelho estatico, renderiza o HTML original. Caso contrario, 404.
- */
+function normalizedPath(params: object): string {
+  return "/" + splatOf(params).replace(/[?#].*$/, "").replace(/^\/+|\/+$/g, "");
+}
+
 export const Route = createFileRoute("/$")({
   beforeLoad: ({ params }) => {
+    const p = normalizedPath(params);
+    if (p === "/auth" || p === "/profile") return;
     if (!lookupPage(splatOf(params))) {
       throw notFound();
     }
   },
   head: ({ params }) => {
+    const p = normalizedPath(params);
+    if (p === "/auth") {
+      return { meta: [{ title: "Entrar ou Criar Conta | Dead Presidents Brasil" }] };
+    }
+    if (p === "/profile") {
+      return { meta: [{ title: "Minha Conta | Dead Presidents Brasil" }] };
+    }
     const page = lookupPage(splatOf(params));
     return {
-      meta: [{ title: page ? page.title : "Dead Presidents" }],
+      meta: [{ title: page ? page.title : "Dead Presidents Brasil" }],
     };
   },
   component: CloneRoute,
 });
 
 function CloneRoute() {
+  const p = normalizedPath(Route.useParams());
+  if (p === "/auth") return <AccountPage initialTab="login" />;
+  if (p === "/profile") return <AccountPage initialTab="profile" />;
   const page = lookupPage(splatOf(Route.useParams()));
   if (!page) throw notFound();
   return <ClonePage html={page.html} />;

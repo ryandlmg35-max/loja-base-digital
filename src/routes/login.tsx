@@ -1,16 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClonePage } from "@/components/site/ClonePage";
-import { lookupPage } from "@/clone/pages";
+import { AccountPage } from "@/components/site/AccountPage";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
-    meta: [{ title: "Área do Cliente - Login | Dead Presidents Brasil" }],
+    meta: [{ title: "Entrar ou Criar Conta | Dead Presidents Brasil" }],
   }),
-  component: LoginPage,
+  component: LoginRoute,
 });
 
-function LoginPage() {
-  const page = lookupPage("/auth");
-  if (!page) return null;
-  return <ClonePage html={page.html} />;
+function LoginRoute() {
+  return <AccountPage initialTab="login" />;
 }
