@@ -22,6 +22,7 @@ export type Database = {
           produto_id: string
           quantidade: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           pedido_id: string
@@ -61,6 +62,7 @@ export type Database = {
           usuario_id: string
           valor_total: number
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           id?: string
@@ -95,6 +97,7 @@ export type Database = {
           nome: string
           preco: number
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           descricao?: string | null
@@ -122,6 +125,7 @@ export type Database = {
           id: string
           nome: string | null
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           email?: string | null
@@ -142,6 +146,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
