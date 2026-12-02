@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AccountPage } from "@/components/site/AccountPage";
 import { ClonePage } from "@/components/site/ClonePage";
 import { lookupPage } from "@/clone/pages";
@@ -16,6 +16,9 @@ function normalizedPath(params: object): string {
 export const Route = createFileRoute("/$")({
   beforeLoad: ({ params }) => {
     const p = normalizedPath(params);
+    if (p === "/proof-reviews") {
+      throw redirect({ to: "/", hash: "avaliacoes" });
+    }
     if (p === "/auth" || p === "/profile") return;
     if (!lookupPage(splatOf(params))) {
       throw notFound();

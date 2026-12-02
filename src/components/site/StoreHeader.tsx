@@ -1,8 +1,20 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { loadCart } from "@/lib/pix-br";
 
 export function StoreHeader({ active }: { active?: "cart" | "profile" | "support" }) {
   const [userLabel, setUserLabel] = useState<string | null>(null);
+  const [cartCount, setCartCount] = useState<number>(0);
+
+  useEffect(() => {
+    const refreshCount = () => {
+      const total = loadCart().reduce((sum, it) => sum + (it.qty || 1), 0);
+      setCartCount(total);
+    };
+    refreshCount();
+    window.addEventListener("storage", refreshCount);
+    return () => window.removeEventListener("storage", refreshCount);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -85,14 +97,43 @@ export function StoreHeader({ active }: { active?: "cart" | "profile" | "support
           <a href="/#catalogo" style={linkStyle(false)}>
             Catálogo
           </a>
+          <a href="/#como-funciona" style={linkStyle(false)}>
+            Como Funciona
+          </a>
+          <a href="/escrow" style={linkStyle(false)}>
+            Garantia
+          </a>
           <a href="/frequently-asked-questions" style={linkStyle(false)}>
             Perguntas Frequentes
           </a>
           <a href="/support" style={linkStyle(active === "support")}>
             Suporte
           </a>
-          <a href="/cart" style={linkStyle(active === "cart")}>
-            Checkout / Carrinho
+          <a
+            href="/cart"
+            style={{
+              ...linkStyle(active === "cart"),
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+            }}
+          >
+            <span>Carrinho</span>
+            {cartCount > 0 ? (
+              <span
+                style={{
+                  background: "#16A34A",
+                  color: "#FFFFFF",
+                  borderRadius: 999,
+                  fontSize: 11,
+                  fontWeight: 800,
+                  padding: "1px 7px",
+                  lineHeight: "16px",
+                }}
+              >
+                {cartCount}
+              </span>
+            ) : null}
           </a>
           <a
             href="/profile"

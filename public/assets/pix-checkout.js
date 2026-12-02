@@ -971,9 +971,31 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /*  7. Boot + Expose for testing                                              */
+  /*  7. Header Cart Badge + Boot + Expose for testing                          */
   /* -------------------------------------------------------------------------- */
+  function updateCartBadge() {
+    var inner = document.querySelector("header .cart-container .cart-inner");
+    if (!inner) return;
+    var items = loadCart();
+    var total = 0;
+    for (var i = 0; i < items.length; i++) total += items[i].qty || 1;
+    var badge = inner.querySelector(".dp-cart-badge");
+    if (total > 0) {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "dp-cart-badge";
+        badge.style.cssText =
+          "display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#16a34a;color:#ffffff;font-size:11px;font-weight:800;margin-left:6px;line-height:1;";
+        inner.appendChild(badge);
+      }
+      badge.textContent = String(total);
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
   function boot() {
+    updateCartBadge();
     initProductPage();
     initCartPage();
   }
