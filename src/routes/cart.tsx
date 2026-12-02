@@ -42,17 +42,6 @@ function PixIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-function GoogleMiniIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z" />
-      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3a7.17 7.17 0 0 1-10.68-3.76H1.39v3.09A12 12 0 0 0 12 24Z" />
-      <path fill="#FBBC05" d="M5.38 14.33A7.21 7.21 0 0 1 5 12c0-.81.14-1.6.38-2.33V6.58H1.39A12 12 0 0 0 0 12c0 1.94.46 3.77 1.39 5.42l3.99-3.09Z" />
-      <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.39 6.58l3.99 3.09A7.17 7.17 0 0 1 12 4.75Z" />
-    </svg>
-  );
-}
-
 function CheckoutPage() {
   const [items, setItems] = useState<CartItem[]>(() => loadCart());
   const [user, setUser] = useState<User | null>(null);
@@ -165,17 +154,6 @@ function CheckoutPage() {
           uf: found.uf || prev.uf,
         }));
       }
-    }
-  };
-
-  const handleGoogleShortcut = async () => {
-    try {
-      await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: `${window.location.origin}/cart` },
-      });
-    } catch {
-      window.location.href = "/login?redirect=/cart";
     }
   };
 
@@ -368,7 +346,7 @@ function CheckoutPage() {
           >
             {/* LEFT COLUMN: Account Bar + Step 1 or Step 2 */}
             <div style={{ gridColumn: "span 1", display: "grid", gap: 18 }}>
-              {/* Account / Google Login Banner */}
+              {/* Account Login Banner */}
               {!user ? (
                 <div
                   style={{
@@ -389,30 +367,10 @@ function CheckoutPage() {
                       Salve seu endereço e acompanhe o pedido
                     </div>
                     <div style={{ fontSize: 12.5, color: "#64748B" }}>
-                      Entre com 1 clique pelo Google ou crie sua conta rapidamente.
+                      Entre com seu e-mail e senha ou crie sua conta rapidamente.
                     </div>
                   </div>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button
-                      type="button"
-                      onClick={handleGoogleShortcut}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 8,
-                        padding: "9px 14px",
-                        borderRadius: 10,
-                        border: "1px solid #CBD5E1",
-                        background: "#FFFFFF",
-                        color: "#0F172A",
-                        fontWeight: 700,
-                        fontSize: 13,
-                        cursor: "pointer",
-                      }}
-                    >
-                      <GoogleMiniIcon />
-                      <span>Entrar com Google</span>
-                    </button>
                     <a
                       href="/login?redirect=/cart"
                       style={{
@@ -427,7 +385,7 @@ function CheckoutPage() {
                         fontSize: 13,
                       }}
                     >
-                      E-mail / Criar Conta
+                      Entrar / Criar Conta
                     </a>
                   </div>
                 </div>
