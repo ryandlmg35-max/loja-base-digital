@@ -72,7 +72,7 @@ const entries: Array<[string, ClonePage]> = [
   ["/hacking", { html: h26, title: "HACKING ⭐ HACKING NO INSTAGRAM ⭐ HACKING NO FACEBOOK ⭐ HACKING NO WHATSAPP ⭐ HACKING NO SNAPCHAT ⭐ Vendedores de carding TorMart" }],
   ["/how-to-buy-bitcoin", { html: h27, title: "⭐ Como comprar bitcoin ⭐" }],
   ["/how-to-start-cooperation", { html: h28, title: "Como iniciar a cooperação?" }],
-  ["/messages", { html: h29, title: "Área do Cliente - Login" }],
+  ["/messages", { html: h29, title: "Suporte Oficial | Dead Presidents Brasil" }],
   ["/money-transfers", { html: h30, title: "TRANSFERÊNCIAS DE DINHEIRO ⭐ PAYPAL ⭐ WESTERN UNION ⭐ CASH APP ⭐ TRANSFERÊNCIAS PAYPAL ⭐ Vendedores de transferências de dinheiro TorMart" }],
   ["/nojs", { html: h31, title: "Como ativar o JavaScript" }],
   ["/partner", { html: h32, title: "TorMart - Comece sua jornada financeira agora!" }],
@@ -80,7 +80,7 @@ const entries: Array<[string, ClonePage]> = [
   ["/privacy-policy", { html: h34, title: "Política de Privacidade" }],
   ["/profile", { html: h35, title: "Área do Cliente - Login" }],
   ["/proof-reviews", { html: h36, title: "Avaliações de prova" }],
-  ["/support", { html: h37, title: "Área do Cliente - Login" }],
+  ["/support", { html: h37, title: "Suporte Oficial | Dead Presidents Brasil" }],
   ["/tormart-home", { html: h38, title: "TorMart - Mercado de Garantia Multisig" }],
 ];
 
