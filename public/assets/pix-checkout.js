@@ -9,6 +9,12 @@
   var MERCHANT_NAME = "DEAD PRESIDENTS";
   var MERCHANT_CITY = "SAO PAULO";
   var CART_STORAGE_KEY = "dp_pix_cart_v1";
+  var ADDRESS_STORAGE_KEY = "dp_shipping_v1";
+
+  var UF_LIST = [
+    "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
+    "PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"
+  ];
 
   /* -------------------------------------------------------------------------- */
   /*  1. BR Code / EMVCo PIX Payload + CRC16-CCITT (0x1021, init 0xFFFF)        */
@@ -501,8 +507,33 @@
     return cart;
   }
 
+  function loadAddress() {
+    try {
+      var raw = window.localStorage.getItem(ADDRESS_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveAddress(addr) {
+    try {
+      window.localStorage.setItem(ADDRESS_STORAGE_KEY, JSON.stringify(addr));
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   /* -------------------------------------------------------------------------- */
-  /*  4. PIX Widget Renderer (QR Code + EMV Copia e Cola + Copy Button)         */
+  /*  4. 2-Step Checkout Renderer: (1) Endereço de Entrega -> (2) PIX EMV + QR  */
   /* -------------------------------------------------------------------------- */
   var PIX_ICON_SVG =
     '<svg width="20" height="20" viewBox="0 0 512 512" fill="none" style="vertical-align:middle;flex-shrink:0;" aria-hidden="true">' +
@@ -544,21 +575,175 @@
     document.body.removeChild(ta);
   }
 
-  function renderPixPanel(container, amount) {
-    var emv = buildPixEmv(amount);
+  function stepHeaderHtml(activeStep) {
+    var s1Bg = activeStep === 1 ? "#170E21" : "#16a34a";
+    var s2Bg = activeStep === 2 ? "#009688" : "#cbd5e1";
+    var s2Col = activeStep === 2 ? "#ffffff" : "#475569";
+    return (
+      '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:12.5px;font-weight:700;">' +
+      '  <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:' + s1Bg + ';color:#ffffff;">' +
+      (activeStep === 2 ? "&#10003; " : "1. ") + "Endereço" +
+      "  </span>" +
+      '  <span style="color:#94a3b8;">&#8594;</span>' +
+      '  <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:' + s2Bg + ";color:" + s2Col + ';">2. Pagamento PIX</span>' +
+      "</div>"
+    );
+  }
+
+  function renderAddressStep(container, amount) {
+    var saved = loadAddress();
+    var ufOptions = '<option value="">UF</option>' + UF_LIST.map(function (uf) {
+      return '<option value="' + uf + '"' + (saved.uf === uf ? " selected" : "") + ">" + uf + "</option>";
+    }).join("");
+
+    var inpStyle =
+      "width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;color:#0f172a;background:#ffffff;box-sizing:border-box;";
+    var lblStyle =
+      "display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px;text-align:left;";
+
     container.innerHTML =
-      '<div style="background:#ffffff;border:2px solid #32bcad;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);max-width:520px;margin:20px auto;text-align:center;font-family:system-ui,-apple-system,sans-serif;">' +
-      '  <div style="display:inline-flex;align-items:center;gap:8px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:14px;">' +
+      '<div style="background:#ffffff;border:2px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.1);max-width:540px;margin:20px auto;font-family:system-ui,-apple-system,sans-serif;text-align:left;">' +
+      stepHeaderHtml(1) +
+      '  <div style="text-align:center;margin-bottom:18px;">' +
+      '    <h3 style="margin:0 0 4px;font-size:20px;font-weight:800;color:#0f172a;">Endereço de Entrega</h3>' +
+      '    <div style="font-size:13px;color:#64748b;">Preencha os dados para envio discreto e rastreável • Total: <strong style="color:#16a34a;">' + formatBRL(amount) + "</strong></div>" +
+      "  </div>" +
+      '  <form class="dp-address-form" novalidate>' +
+      '    <div style="margin-bottom:12px;">' +
+      '      <label style="' + lblStyle + '">Nome completo *</label>' +
+      '      <input type="text" name="nome" required placeholder="Ex: João Silva" value="' + escHtml(saved.nome) + '" style="' + inpStyle + '">' +
+      "    </div>" +
+      '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">' +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">WhatsApp ou Telegram *</label>' +
+      '        <input type="text" name="contato" required placeholder="(11) 99999-9999 ou @user" value="' + escHtml(saved.contato) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">CEP *</label>' +
+      '        <input type="text" name="cep" required maxlength="9" placeholder="00000-000" value="' + escHtml(saved.cep) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "    </div>" +
+      '    <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px;">' +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Rua / Logradouro *</label>' +
+      '        <input type="text" name="rua" required placeholder="Nome da rua ou avenida" value="' + escHtml(saved.rua) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Número *</label>' +
+      '        <input type="text" name="numero" required placeholder="123" value="' + escHtml(saved.numero) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "    </div>" +
+      '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">' +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Complemento</label>' +
+      '        <input type="text" name="complemento" placeholder="Apto, bloco, ref. (opcional)" value="' + escHtml(saved.complemento) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Bairro *</label>' +
+      '        <input type="text" name="bairro" required placeholder="Seu bairro" value="' + escHtml(saved.bairro) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "    </div>" +
+      '    <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:16px;">' +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Cidade *</label>' +
+      '        <input type="text" name="cidade" required placeholder="Sua cidade" value="' + escHtml(saved.cidade) + '" style="' + inpStyle + '">' +
+      "      </div>" +
+      "      <div>" +
+      '        <label style="' + lblStyle + '">Estado (UF) *</label>' +
+      '        <select name="uf" required style="' + inpStyle + '">' + ufOptions + "</select>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="dp-addr-err" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px;font-weight:600;"></div>' +
+      '    <button type="submit" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#009688;color:#ffffff;border:none;border-radius:12px;padding:14px 20px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(0,150,136,0.28);">' +
+      PIX_ICON_SVG +
+      "      <span>Continuar para Pagamento PIX</span>" +
+      "    </button>" +
+      "  </form>" +
+      "</div>";
+
+    var form = container.querySelector(".dp-address-form");
+    var cepInput = form.querySelector('input[name="cep"]');
+    var ruaInput = form.querySelector('input[name="rua"]');
+    var bairroInput = form.querySelector('input[name="bairro"]');
+    var cidadeInput = form.querySelector('input[name="cidade"]');
+    var ufSelect = form.querySelector('select[name="uf"]');
+    var errBox = form.querySelector(".dp-addr-err");
+
+    // Mask CEP + auto-lookup via ViaCEP
+    cepInput.addEventListener("input", function () {
+      var digits = cepInput.value.replace(/\D/g, "").slice(0, 8);
+      cepInput.value = digits.length > 5 ? digits.slice(0, 5) + "-" + digits.slice(5) : digits;
+      if (digits.length === 8 && typeof fetch === "function") {
+        fetch("https://viacep.com.br/ws/" + digits + "/json/")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || data.erro) return;
+            if (data.logradouro && !ruaInput.value) ruaInput.value = data.logradouro;
+            if (data.bairro && !bairroInput.value) bairroInput.value = data.bairro;
+            if (data.localidade && !cidadeInput.value) cidadeInput.value = data.localidade;
+            if (data.uf && !ufSelect.value) ufSelect.value = data.uf;
+          })
+          .catch(function () {});
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var addr = {
+        nome: form.querySelector('input[name="nome"]').value.trim(),
+        contato: form.querySelector('input[name="contato"]').value.trim(),
+        cep: cepInput.value.trim(),
+        rua: ruaInput.value.trim(),
+        numero: form.querySelector('input[name="numero"]').value.trim(),
+        complemento: form.querySelector('input[name="complemento"]').value.trim(),
+        bairro: bairroInput.value.trim(),
+        cidade: cidadeInput.value.trim(),
+        uf: ufSelect.value.trim(),
+      };
+
+      var cepDigits = addr.cep.replace(/\D/g, "");
+      if (!addr.nome || !addr.contato || cepDigits.length !== 8 || !addr.rua || !addr.numero || !addr.bairro || !addr.cidade || !addr.uf) {
+        errBox.textContent = "Preencha todos os campos obrigatórios (*) e informe um CEP válido com 8 dígitos.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      errBox.style.display = "none";
+      saveAddress(addr);
+      renderPixPanel(container, amount, addr);
+    });
+  }
+
+  function renderPixPanel(container, amount, addr) {
+    var address = addr || loadAddress();
+    var emv = buildPixEmv(amount);
+    var addrLine =
+      escHtml(address.rua || "") + ", " + escHtml(address.numero || "") +
+      (address.complemento ? " (" + escHtml(address.complemento) + ")" : "") +
+      " — " + escHtml(address.bairro || "") + ", " + escHtml(address.cidade || "") + "/" + escHtml(address.uf || "") +
+      " • CEP " + escHtml(address.cep || "");
+
+    container.innerHTML =
+      '<div style="background:#ffffff;border:2px solid #32bcad;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);max-width:540px;margin:20px auto;text-align:center;font-family:system-ui,-apple-system,sans-serif;">' +
+      stepHeaderHtml(2) +
+      '  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin-bottom:16px;text-align:left;font-size:12.5px;color:#334155;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+      "    <div>" +
+      '      <div style="font-weight:700;color:#0f172a;margin-bottom:2px;">Entrega para: ' + escHtml(address.nome || "Cliente") + "</div>" +
+      "      <div>" + addrLine + "</div>" +
+      "    </div>" +
+      '    <button type="button" class="dp-btn-edit-addr" style="flex-shrink:0;background:#ffffff;border:1px solid #cbd5e1;color:#0f172a;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">Editar</button>' +
+      "  </div>" +
+      '  <div style="display:inline-flex;align-items:center;gap:8px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:12px;">' +
       PIX_ICON_SVG +
       "    <span>Pagamento Exclusivo via PIX</span>" +
       "  </div>" +
       '  <div style="font-size:13px;color:#64748b;margin-bottom:4px;">Valor total do pedido</div>' +
-      '  <div style="font-size:28px;font-weight:800;color:#0f172a;margin-bottom:16px;">' + formatBRL(amount) + "</div>" +
-      '  <div style="display:inline-block;padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:16px;">' +
+      '  <div style="font-size:28px;font-weight:800;color:#0f172a;margin-bottom:14px;">' + formatBRL(amount) + "</div>" +
+      '  <div style="display:inline-block;padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:14px;">' +
       '    <canvas class="dp-pix-qr" style="display:block;margin:0 auto;"></canvas>' +
       "  </div>" +
       '  <div style="font-size:12.5px;color:#475569;margin-bottom:10px;">Escaneie o QR Code acima com o app do seu banco ou copie o código PIX Copia e Cola abaixo:</div>' +
-      '  <textarea readonly class="dp-pix-emv" rows="3" style="width:100%;font-family:monospace;font-size:11.5px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;resize:none;word-break:break-all;margin-bottom:12px;">' + emv + "</textarea>" +
+      '  <textarea readonly class="dp-pix-emv" rows="3" style="width:100%;font-family:monospace;font-size:11.5px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;resize:none;word-break:break-all;margin-bottom:12px;box-sizing:border-box;">' + emv + "</textarea>" +
       '  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px;">' +
       '    <button type="button" class="dp-btn-copy-emv" style="background:#009688;color:#ffffff;border:none;border-radius:10px;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer;">Copiar Código PIX (EMV)</button>' +
       '    <button type="button" class="dp-btn-copy-key" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;font-weight:700;font-size:13px;cursor:pointer;">Copiar Chave PIX</button>' +
@@ -571,6 +756,13 @@
 
     var canvas = container.querySelector(".dp-pix-qr");
     if (canvas) QR.renderToCanvas(canvas, emv, 220);
+
+    var btnEdit = container.querySelector(".dp-btn-edit-addr");
+    if (btnEdit) {
+      btnEdit.addEventListener("click", function () {
+        renderAddressStep(container, amount);
+      });
+    }
 
     var btnEmv = container.querySelector(".dp-btn-copy-emv");
     if (btnEmv) {
@@ -617,7 +809,7 @@
     });
     document.body.appendChild(overlay);
 
-    renderPixPanel(panelHost, amount);
+    renderAddressStep(panelHost, amount);
 
     if (productName) {
       var note = document.createElement("div");
@@ -772,7 +964,7 @@
         pixHost.id = "dp-cart-pix-host";
         cartFull.parentNode.appendChild(pixHost);
       }
-      renderPixPanel(pixHost, grandTotal);
+      renderAddressStep(pixHost, grandTotal);
     }
 
     renderCart();
